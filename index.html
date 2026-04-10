@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public API Playground</title>
+    <!-- Use Outfit font for modern aesthetic -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Include BoxIcons for some cool icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob top-left"></div>
+        <div class="blob bottom-right"></div>
+    </div>
+    
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Public API Playground</h1>
+            <p>Explore different public APIs with a single click.</p>
+        </header>
+
+        <main class="grid-container">
+            <!-- Card 1: Dog Finder -->
+            <section class="card" id="dog-card">
+                <div class="card-header">
+                    <i class='bx bxs-dog'></i>
+                    <h2>Dog Finder</h2>
+                </div>
+                <div class="card-content">
+                    <div class="image-container" id="dog-img-container">
+                        <img id="dog-img" src="" alt="Dog" style="display: none;">
+                        <div class="placeholder-icon"><i class='bx bx-image-alt'></i></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Breed:</span>
+                        <span class="value" id="dog-breed">-</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <button id="btn-get-dog" class="btn primary">Get Dog</button>
+                    <button id="btn-copy-dog" class="btn secondary" disabled><i class='bx bx-copy'></i> Copy URL</button>
+                </div>
+                <div class="loading-overlay" id="dog-loading">
+                    <div class="spinner"></div>
+                </div>
+            </section>
+
+            <!-- Card 2: Joke Generator -->
+            <section class="card" id="joke-card">
+                <div class="card-header">
+                    <i class='bx bxs-laugh'></i>
+                    <h2>Joke Generator</h2>
+                </div>
+                <div class="card-content text-centric">
+                    <div class="joke-setup" id="joke-setup">Ready for a laugh?</div>
+                    <div class="joke-punchline" id="joke-punchline">Click "Get Joke" to start.</div>
+                </div>
+                <div class="card-actions">
+                    <button id="btn-get-joke" class="btn primary">Get Joke</button>
+                </div>
+                <div class="loading-overlay" id="joke-loading">
+                    <div class="spinner"></div>
+                </div>
+            </section>
+
+            <!-- Card 3: Random User Profile -->
+            <section class="card" id="user-card">
+                <div class="card-header">
+                    <i class='bx bxs-user-circle'></i>
+                    <h2>User Generator</h2>
+                </div>
+                <div class="card-content">
+                    <div class="profile-container">
+                        <img id="user-img" src="" alt="Profile Picture" style="display: none;">
+                        <div class="placeholder-icon" id="user-img-placeholder"><i class='bx bxs-user'></i></div>
+                    </div>
+                    <div class="user-details">
+                        <h3 id="user-name">First Last</h3>
+                        <p id="user-email"><i class='bx bx-envelope'></i> <span>email@example.com</span></p>
+                        <p id="user-country"><i class='bx bx-globe'></i> <span>Country</span></p>
+                        <p id="user-age"><i class='bx bxs-cake'></i> <span>Age</span></p>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <button id="btn-get-user" class="btn primary">Random User</button>
+                </div>
+                <div class="loading-overlay" id="user-loading">
+                    <div class="spinner"></div>
+                </div>
+            </section>
+
+            <!-- Card 4: JSONPlaceholder (Posts) -->
+            <section class="card" id="post-card">
+                <div class="card-header">
+                    <i class='bx bxs-file-blank'></i>
+                    <h2>Random Post</h2>
+                </div>
+                <div class="card-content text-centric align-start">
+                    <div class="post-title" id="post-title">Random Post Title</div>
+                    <div class="post-body" id="post-body">Click the button to fetch a random post from JSONPlaceholder.</div>
+                </div>
+                <div class="card-actions">
+                    <button id="btn-get-post" class="btn primary">Get Post</button>
+                </div>
+                <div class="loading-overlay" id="post-loading">
+                    <div class="spinner"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
